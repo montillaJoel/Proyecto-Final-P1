@@ -77,7 +77,7 @@ public final class ProductsWindow {
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent event) {
-                if (SwingUtilities.isLeftMouseButton(event) && event.getClickCount() == 1) {
+                if (SwingUtilities.isLeftMouseButton(event) && event.getClickCount() == 2) {
                     openSelectedRow(table.rowAtPoint(event.getPoint()));
                 }
             }
@@ -99,15 +99,36 @@ public final class ProductsWindow {
         UiStyle.stylePrimary(newButton);
         newButton.addActionListener(e -> showForm(null));
 
+        JButton editButton = new JButton("Actualizar");
+        editButton.setEnabled(false);
+        editButton.addActionListener(e -> openSelectedRow(table.getSelectedRow()));
+
+        JButton deleteButton = new JButton("Eliminar");
+        deleteButton.setEnabled(false);
+        deleteButton.addActionListener(e -> {
+            Product selected = productAt(table.getSelectedRow());
+            if (selected != null && ProductFormDialog.confirmDeletion(window, selected)) {
+                reloadProducts();
+            }
+        });
+
+        table.getSelectionModel().addListSelectionListener(e -> {
+            boolean hasSelection = table.getSelectedRow() >= 0;
+            editButton.setEnabled(hasSelection);
+            deleteButton.setEnabled(hasSelection);
+        });
+
         JButton backButton = new JButton("Volver");
         backButton.addActionListener(e -> window.dispose());
 
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        buttons.add(backButton);
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         buttons.add(newButton);
+        buttons.add(editButton);
+        buttons.add(deleteButton);
+        buttons.add(backButton);
 
         window.setContentPane(UiStyle.content(
-                UiStyle.header(TITLE, "Selecciona un producto para abrir sus datos."),
+                UiStyle.header(TITLE, "Selecciona una fila para actualizar o eliminar un producto."),
                 scroll, buttons));
         window.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         window.pack();
@@ -117,10 +138,14 @@ public final class ProductsWindow {
     }
 
     private void openSelectedRow(int viewRow) {
-        if (viewRow >= 0) {
-            int modelRow = table.convertRowIndexToModel(viewRow);
-            showForm(products.get(modelRow));
+        Product selected = productAt(viewRow);
+        if (selected != null) {
+            showForm(selected);
         }
+    }
+
+    private Product productAt(int viewRow) {
+        return viewRow < 0 ? null : products.get(table.convertRowIndexToModel(viewRow));
     }
 
     private void showForm(Product product) {
@@ -132,6 +157,7 @@ public final class ProductsWindow {
     private void reloadProducts() {
         try {
             products = service.listAllProducts();
+            table.clearSelection();
             model.setRowCount(0);
             for (Product product : products) {
                 model.addRow(new Object[] {

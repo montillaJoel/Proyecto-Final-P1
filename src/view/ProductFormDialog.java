@@ -73,18 +73,9 @@ public final class ProductFormDialog {
         if (editing) {
             JButton deleteButton = new JButton("Eliminar");
             deleteButton.addActionListener(e -> {
-                int answer = JOptionPane.showConfirmDialog(
-                        dialog, "¿Eliminar el producto «" + product.getName() + "»?",
-                        "Eliminar producto", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE
-                );
-                if (answer == JOptionPane.YES_OPTION) {
-                    try {
-                        service.deleteProduct(product.getId());
-                        changed[0] = true;
-                        dialog.dispose();
-                    } catch (IllegalArgumentException | IllegalStateException ex) {
-                        showError(dialog, ex);
-                    }
+                if (confirmDeletion(dialog, product)) {
+                    changed[0] = true;
+                    dialog.dispose();
                 }
             });
             buttons.add(deleteButton);
@@ -100,6 +91,24 @@ public final class ProductFormDialog {
         dialog.setLocationRelativeTo(owner);
         dialog.setVisible(true);
         return changed[0];
+    }
+
+    static boolean confirmDeletion(Window owner, Product product) {
+        int answer = JOptionPane.showConfirmDialog(
+                owner, "¿Eliminar el producto «" + product.getName() + "»?",
+                "Eliminar producto", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE
+        );
+        if (answer != JOptionPane.YES_OPTION) {
+            return false;
+        }
+
+        try {
+            ProductService.getInstance().deleteProduct(product.getId());
+            return true;
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            showError(owner, ex);
+            return false;
+        }
     }
 
     private static BigDecimal readPrice(JTextField field) {
@@ -128,9 +137,9 @@ public final class ProductFormDialog {
         }
     }
 
-    private static void showError(JDialog dialog, RuntimeException error) {
+    private static void showError(Window owner, RuntimeException error) {
         JOptionPane.showMessageDialog(
-                dialog, error.getMessage(), "Productos", JOptionPane.ERROR_MESSAGE
+                owner, error.getMessage(), "Productos", JOptionPane.ERROR_MESSAGE
         );
     }
 }
