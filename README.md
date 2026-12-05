@@ -212,7 +212,7 @@ Tabla `users`:
 
 | Video | Contenido | Enlace |
 |-------|-----------|--------|
-| Demostración (2:43 min) | La aplicación en funcionamiento: login, registro, actualizar, eliminar y cerrar sesión | [Ver en Drive](https://drive.google.com/file/d/1ilTWNeOO7jpt1MO-ZyA-k7r-3wOJs2IM/view?usp=sharing) · [archivo en el repo](videos/demostracion.mp4) |
+| Demostración del proyecto final (3:59) | Inicio de sesión, gestión de usuarios, módulo de productos y consulta en MySQL Workbench | [Ver demostración](videos/demostracion.mp4) |
 | Explicación del código (22 min) | Explicación detallada del código, la POO y los patrones de diseño | [Ver video](https://drive.google.com/file/d/1w09qn3AES74N2EXYUP_irSY1Ra-m4g_F/view?usp=sharing) |
 
 ---
