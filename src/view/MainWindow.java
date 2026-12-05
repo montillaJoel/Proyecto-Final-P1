@@ -58,6 +58,7 @@ public class MainWindow {
         JButton editButton = new JButton("Actualizar");
         JButton deleteButton = new JButton("Eliminar");
         JButton logoutButton = new JButton("Cerrar sesión");
+        JButton backButton = new JButton("Volver");
         newButton.setFocusPainted(false);
         editButton.setFocusPainted(false);
         deleteButton.setFocusPainted(false);
@@ -69,6 +70,7 @@ public class MainWindow {
         actions.add(newButton);
         actions.add(editButton);
         actions.add(deleteButton);
+        actions.add(backButton);
         JPanel buttons = new JPanel(new BorderLayout());
         buttons.add(actions, BorderLayout.WEST);
         buttons.add(logoutButton, BorderLayout.EAST);
@@ -83,6 +85,10 @@ public class MainWindow {
         newButton.addActionListener(e -> UserRegistrationWindow.open(this::reload));
         editButton.addActionListener(e -> editSelected());
         deleteButton.addActionListener(e -> deleteSelected());
+        backButton.addActionListener(e -> {
+            window.dispose();
+            MenuWindow.open(currentUser);
+        });
         logoutButton.addActionListener(e -> logout());
 
         // Double-click a row to edit it

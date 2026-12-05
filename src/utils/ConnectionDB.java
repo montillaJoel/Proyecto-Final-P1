@@ -7,7 +7,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +56,20 @@ public final class ConnectionDB {
         }
 
         return DriverManager.getConnection(url, user, password);
+    }
+
+    /** Prints the database name and server version using the application's connection settings. */
+    public static void main(String[] args) throws SQLException {
+        String sql = "SELECT DATABASE() AS database_name, VERSION() AS server_version";
+        try (Connection connection = open();
+             Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery(sql)) {
+            if (!result.next()) {
+                throw new SQLException("MySQL no devolvió los datos de la conexión.");
+            }
+            System.out.println("Base de datos: " + result.getString("database_name"));
+            System.out.println("Versión de MySQL: " + result.getString("server_version"));
+        }
     }
 
     /**

@@ -52,7 +52,7 @@ public class LoginWindow {
             try {
                 User user = UserService.getInstance().loginUser(login, password);
                 window.dispose();
-                MainWindow.open(user);
+                MenuWindow.open(user);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(window, ex.getMessage(),
                         "Iniciar sesión", JOptionPane.ERROR_MESSAGE);

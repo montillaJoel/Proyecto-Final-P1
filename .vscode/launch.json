@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "ProductsWindow",
+      "request": "launch",
+      "mainClass": "src.view.ProductsWindow",
+      "projectName": "Proyecto Final P1_21e480b7"
+    },
+    {
+      "type": "java",
       "name": "Main (Login)",
       "request": "launch",
       "mainClass": "src.app.Main",
